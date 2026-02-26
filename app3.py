@@ -1188,8 +1188,13 @@ def main():
                 if rows:
                     breakdown_df = pd.DataFrame(rows).sort_values('Win Rate %', ascending=False)
                     st.dataframe(
-                        breakdown_df.style.background_gradient(subset=['Win Rate %'], cmap='RdYlGn', vmin=30, vmax=70),
+                        breakdown_df,
                         use_container_width=True, hide_index=True, height=500,
+                        column_config={
+                            'Win Rate %': st.column_config.ProgressColumn(
+                                'Win Rate %', min_value=0, max_value=100, format="%.1f%%"
+                            ),
+                        }
                     )
                 else:
                     st.info("Not enough data for multi-dimensional breakdown (need ≥3 trades per cell).")
